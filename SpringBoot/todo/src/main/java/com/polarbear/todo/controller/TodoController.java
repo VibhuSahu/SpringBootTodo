@@ -5,14 +5,12 @@ import com.polarbear.todo.models.TodoModel;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 @Service
 public class TodoController {
     // CRUD
-    private List<TodoModel> TodoList = new ArrayList<>();
+    private final List<TodoModel> TodoList = new ArrayList<>();
 
     public TodoController() {
         TodoList.add(new TodoModel(1, "Buy Groceries", "Purchase milk, bread, and eggs"));

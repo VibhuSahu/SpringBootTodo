@@ -2,6 +2,7 @@ package com.polarbear.todo.models;
 
 import lombok.Getter;
 
+@Getter
 public class TodoModel {
 
     @Getter
@@ -21,11 +22,4 @@ public class TodoModel {
         this.details = details;
     }
 
-    public String getTitle() {
-        return title;
-    }
-
-    public String getDetails() {
-        return details;
-    }
 }
