@@ -1,66 +1,59 @@
 package com.polarbear.todo.controller;
 
-
+import com.polarbear.todo.Repos.TodoRepo;
 import com.polarbear.todo.models.TodoModel;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class TodoController {
-    // CRUD
-    private final List<TodoModel> TodoList = new ArrayList<>();
 
-    public TodoController() {
-        TodoList.add(new TodoModel(1, "Buy Groceries", "Purchase milk, bread, and eggs"));
-        TodoList.add(new TodoModel(2, "Workout", "Go for a 30-minute run"));
-        TodoList.add(new TodoModel(3, "Study Java", "Practice Spring Boot basics"));
-        TodoList.add(new TodoModel(4, "Meeting", "Team sync at 10 AM"));
-        TodoList.add(new TodoModel(5, "Read Book", "Read 20 pages before sleep"));
+    @Autowired
+    private TodoRepo todoRepo;
+
+    public TodoController(TodoRepo todoRepo) {
+        this.todoRepo = todoRepo;
     }
 
-    public List<TodoModel> GetAllTodo() {
-        return TodoList;
+    public List<TodoModel> getAllTodos() {
+        return todoRepo.findAll();
     }
 
-    public TodoModel GetTodoWithID(int id) {
-        for (TodoModel todo: TodoList) {
-            if (todo.getId() == id) {
-                return todo;
-            }
+    public TodoModel getTodoById(int id) {
+        return todoRepo.findById(id).orElse(null);
+    }
+
+    public String addTodo(TodoModel todo) {
+        todoRepo.save(todo);
+        return "Todo added successfully";
+    }
+
+    public String addTodosInBulk(List<TodoModel> todos) {
+        todoRepo.saveAll(todos);
+        return "All todos added successfully";
+    }
+
+    public String updateTodo(int id, String title, String details) {
+        TodoModel todo = todoRepo.findById(id).orElse(null);
+
+        if (todo == null) {
+            return "Todo not found";
         }
-        return null;
+
+        todo.setTitle(title);
+        todo.setDetails(details);
+        todoRepo.save(todo);
+
+        return "Todo updated successfully";
     }
 
-    public String AddTODO (TodoModel Data) {
-        TodoList.add(Data);
-        return "Data Add Succesfully";
-    }
-
-    public String AddTodoInBulk(List<TodoModel> Data) {
-        TodoList.addAll(Data);
-        return "All Data Succesfully";
-    }
-
-    public String ChangeTodoWithID(int id, String Title, String Detail) {
-        for (TodoModel todo: TodoList) {
-            if (todo.getId() == id) {
-                todo.setData(Title, Detail);
-
-                return "Data Change Succesfully";
-            }
+    public String deleteTodo(int id) {
+        if (!todoRepo.existsById(id)) {
+            return "Todo not found";
         }
-        return "Data not found";
-    }
-
-    public String DeleteTodoData(int id) {
-        for (TodoModel todo: TodoList) {
-            if (todo.getId() == id) {
-                TodoList.remove(todo);
-                return "Data is Deleted Successfully";
-            }
-        }
-        return "Data not found";
+        todoRepo.deleteById(id);
+        return "Todo deleted successfully";
     }
 }

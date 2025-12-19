@@ -115,7 +115,6 @@ Content-Type: application/json
 **Response**
 ```json
 {
-"id": 6,
 "title": "Learn Spring Boot",
 "details": "Practice CRUD APIs"
 }
@@ -135,12 +134,10 @@ Content-Type: application/json
 ```json
 [
   {
-    "id": 7,
     "title": "Task One",
     "details": "First bulk task"
   },
   {
-    "id": 8,
     "title": "Task Two",
     "details": "Second bulk task"
   }
